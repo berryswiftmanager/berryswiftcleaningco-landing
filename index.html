@@ -426,10 +426,11 @@
     .hero-badge{top:108px;right:20px;bottom:auto;width:72px}
   }
   @media (max-width:640px){
-    /* The badge sits in the gutter beside the headline. That gutter is only
-       as wide as the viewport minus the headline's longest line (~273px), so
-       the size scales with the screen rather than being fixed: 68px on a 375
-       phone, 75px at 414, up to 84px. 64px was too small to read. */
+    /* The badge sits in the gutter beside the headline, and that gutter is the
+       viewport minus the headline's longest line (273px, unchanged from 320 to
+       375). Measured ceilings: 70px at 360, 84px at 375, 100px at 390, 76px at
+       414 — the dip is the headline reflowing to three lines. 74px is the
+       envelope clearing all of them. Do not raise it without re-measuring. */
     .hero-badge{top:132px;right:16px;bottom:auto;width:clamp(64px,19vw,74px)}
   }
 </style>
