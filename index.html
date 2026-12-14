@@ -173,7 +173,6 @@
   .proof b{font-weight:700;color:#fff}
   /* staggered entrance */
   .h-anim{opacity:0;transform:translateY(18px);animation:rise .8s var(--ease) forwards}
-  .proof-inner{animation-delay:.58s}
   .h-anim:nth-child(1){animation-delay:.05s}.h-anim:nth-child(2){animation-delay:.15s}.h-anim:nth-child(3){animation-delay:.28s}.h-anim:nth-child(4){animation-delay:.42s}.h-anim:nth-child(5){animation-delay:.58s}.h-anim:nth-child(6){animation-delay:.72s}
   @keyframes rise{to{opacity:1;transform:none}}
   @media (max-width:980px){.hero{min-height:0;padding:120px 0 72px}.hero-in{max-width:none}}
@@ -420,24 +419,18 @@
      rather than a second logo. It sits above the scrim but below the copy. */
   .hero-badge{position:absolute;z-index:1;right:clamp(18px,4vw,52px);bottom:clamp(18px,4vw,52px);
     width:clamp(68px,7.5vw,104px);height:auto;display:block;pointer-events:none}
-  /* Once the hero stacks the copy runs full width, so a badge large enough to
-     read would sit in the headline's band whatever offset it is given — at
-     768px and 320px it collided with an H1 line. Below 980px it drops into
-     normal flow under the buttons instead: clear of the headline at every
-     width, and big enough for the reader this page is aimed at. */
-  /* Below 980px the badge is absolutely placed at the top-right of the proof
-     block, so it costs no layout height: it occupies the empty space beside
-     the two stat lines instead of adding a band under the buttons. Only the
-     stats reserve room for it — the service-area pills keep their full width,
-     so they do not wrap onto extra rows. */
+  /* Once the hero stacks, the copy runs full width and the service-area pills
+     wrap along the bottom, so the badge moves up beside the Google rating —
+     the two trust marks sit together, clear of the sticky CTA bar. */
   @media (max-width:980px){
-    .hero-proof{position:relative}
-    .hero-badge{position:absolute;top:2px;right:0;bottom:auto;width:80px;margin:0}
-    /* the stats row is two lines on a phone and one on a tablet; reserving a
-       minimum height keeps the badge inside this band either way, so it never
-       reaches the pills below. */
-    .proof-row{padding-right:96px;min-height:84px}
-    .cities{margin-top:12px}
+    .hero-badge{top:108px;right:20px;bottom:auto;width:72px}
+  }
+  @media (max-width:640px){
+    /* The badge sits in the gutter beside the headline. That gutter is only
+       as wide as the viewport minus the headline's longest line (~273px), so
+       the size scales with the screen rather than being fixed: 68px on a 375
+       phone, 75px at 414, up to 84px. 64px was too small to read. */
+    .hero-badge{top:132px;right:16px;bottom:auto;width:clamp(64px,19vw,74px)}
   }
 </style>
 </head>
@@ -472,6 +465,7 @@
 <section class="hero" id="top">
   <div class="hero-bg" role="img" aria-label="A family relaxing together on the couch in a bright, freshly cleaned living room"></div>
   <div class="hero-scrim"></div>
+  <img class="hero-badge" src="assets/nextdoor-fave-2026.png" alt="Nextdoor Neighborhood Fave 2026" width="400" height="400" loading="eager" decoding="async">
   <div class="wrap">
     <div class="hero-in">
       <div class="h-anim"><span class="pill pill-rating"><span class="g"><img src="assets/google-g.png" alt=""></span><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.8 stars</b> on Google</span></span></div>
@@ -481,8 +475,7 @@
         <a class="btn btn-primary" href="https://booking.berryswiftcleaningco.com/booknow">Get my instant quote <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
         <a class="btn btn-outline on-dark" href="#included">See what's included</a>
       </div>
-      <div class="hero-proof">
-        <div class="proof-inner h-anim">
+      <div class="hero-proof h-anim">
         <div class="proof-row">
           <span class="proof"><b>2,500+</b> Houston homes cleaned</span>
           <span class="proof">Family-owned since <b>2021</b></span>
@@ -490,8 +483,6 @@
         <ul class="cities" aria-label="Areas served">
           <li class="pill">Houston</li><li class="pill">Katy</li><li class="pill">Bellaire</li><li class="pill">Memorial Villages</li><li class="pill">Sugar Land</li><li class="pill">Pearland</li><li class="pill">Cypress</li><li class="pill">The Woodlands</li>
         </ul>
-        </div>
-        <img class="hero-badge" src="assets/nextdoor-fave-2026.png" alt="Nextdoor Neighborhood Fave 2026" width="400" height="400" loading="eager" decoding="async">
       </div>
     </div>
   </div>
